@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span>🏦</span>
+            <h2>SecureBank</h2>
+            <p id="sidebarName">Loading...</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" onclick="showPage('overview')"><span class="icon">🏠</span> Overview</a></li>
+            <li><a href="#" onclick="showPage('deposit')"><span class="icon">💰</span> Deposit</a></li>
+            <li><a href="#" onclick="showPage('withdraw')"><span class="icon">💸</span> Withdraw</a></li>
+            <li><a href="#" onclick="showPage('transfer')"><span class="icon">🔄</span> Transfer</a></li>
+            <li><a href="#" onclick="showPage('history')"><span class="icon">📋</span> Transactions</a></li>
+            <li><a href="#" onclick="showPage('loans')"><span class="icon">📄</span> Loans</a></li>
+        </ul>
+        <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- OVERVIEW PAGE -->
+        <div id="page-overview">
+            <div class="welcome-banner">
+                <div>
+                    <h3>Welcome back, <span id="welcomeName"></span>! 👋</h3>
+                    <p>Here's your account summary</p>
+                </div>
+                <div class="balance-display">
+                    <div class="bal-label">Available Balance</div>
+                    <div class="bal-amount" id="headerBalance">₹0.00</div>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="stat-card green">
+                    <div class="icon">💳</div>
+                    <div class="label">Account Number</div>
+                    <div class="value" id="accountNumber" style="font-size:16px;">-</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="icon">💰</div>
+                    <div class="label">Total Balance</div>
+                    <div class="value" id="balanceDisplay">₹0.00</div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="icon">📊</div>
+                    <div class="label">Active Loans</div>
+                    <div class="value" id="loanCount">0</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Recent Transactions</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead>
+                        <tbody id="recentTxnBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEPOSIT PAGE -->
+        <div id="page-deposit" class="hidden">
+            <div class="page-header"><h2>💰 Deposit Money</h2><p>Add funds to your account</p></div>
+            <div class="panel" style="max-width:480px;">
+                <h3>Make a Deposit</h3>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="depositAmount" placeholder="Enter amount" min="1">
+                </div>
+                <div id="depositMsg" class="success-msg"></div>
+                <div id="depositErr" class="error-msg"></div>
+                <button class="btn btn-success full-width" onclick="deposit()">Deposit Now</button>
+            </div>
+        </div>
+
+        <!-- WITHDRAW PAGE -->
+        <div id="page-withdraw" class="hidden">
+            <div class="page-header"><h2>💸 Withdraw Money</h2><p>Withdraw funds from your account</p></div>
+            <div class="panel" style="max-width:480px;">
+                <h3>Make a Withdrawal</h3>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="withdrawAmount" placeholder="Enter amount" min="1">
+                </div>
+                <div id="withdrawMsg" class="success-msg"></div>
+                <div id="withdrawErr" class="error-msg"></div>
+                <button class="btn btn-warning full-width" onclick="withdraw()">Withdraw Now</button>
+            </div>
+        </div>
+
+        <!-- TRANSFER PAGE -->
+        <div id="page-transfer" class="hidden">
+            <div class="page-header"><h2>🔄 Transfer Money</h2><p>Send money to another account</p></div>
+            <div class="panel" style="max-width:480px;">
+                <h3>Fund Transfer</h3>
+                <div class="form-group">
+                    <label>Recipient Account Number</label>
+                    <input type="text" id="toAccount" placeholder="e.g. ACC123456789">
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="transferAmount" placeholder="Enter amount" min="1">
+                </div>
+                <div id="transferMsg" class="success-msg"></div>
+                <div id="transferErr" class="error-msg"></div>
+                <button class="btn btn-primary full-width" onclick="transfer()">Transfer Now</button>
+            </div>
+        </div>
+
+        <!-- HISTORY PAGE -->
+        <div id="page-history" class="hidden">
+            <div class="page-header"><h2>📋 Transaction History</h2><p>All your transactions</p></div>
+            <div class="panel">
+                <h3>All Transactions</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Date & Time</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead>
+                        <tbody id="allTxnBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOANS PAGE -->
+        <div id="page-loans" class="hidden">
+            <div class="page-header"><h2>📄 Loans</h2><p>Apply and track your loans</p></div>
+
+            <div class="panel" style="max-width:480px;">
+                <h3>Apply for a Loan</h3>
+                <div class="form-group">
+                    <label>Loan Amount (₹)</label>
+                    <input type="number" id="loanAmount" placeholder="Enter loan amount" min="1000">
+                </div>
+                <div class="form-group">
+                    <label>Purpose</label>
+                    <select id="loanPurpose">
+                        <option value="">Select purpose</option>
+                        <option value="Home Loan">Home Loan</option>
+                        <option value="Car Loan">Car Loan</option>
+                        <option value="Education Loan">Education Loan</option>
+                        <option value="Personal Loan">Personal Loan</option>
+                        <option value="Business Loan">Business Loan</option>
+                    </select>
+                </div>
+                <div id="loanMsg" class="success-msg"></div>
+                <div id="loanErr" class="error-msg"></div>
+                <button class="btn btn-primary full-width" onclick="applyLoan()">Apply Now</button>
+            </div>
+
+            <div class="panel">
+                <h3>My Loan Applications</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Loan ID</th><th>Amount</th><th>Purpose</th><th>Applied On</th><th>Status</th></tr></thead>
+                        <tbody id="loanBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

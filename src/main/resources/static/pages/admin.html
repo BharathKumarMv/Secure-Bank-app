@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Admin Panel</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span>🏦</span>
+            <h2>SecureBank</h2>
+            <p>Admin Panel</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" onclick="showPage('users')"><span class="icon">👥</span> All Users</a></li>
+            <li><a href="#" onclick="showPage('loans')"><span class="icon">📄</span> All Loans</a></li>
+            <li><a href="#" onclick="showPage('pending')"><span class="icon">⏳</span> Pending Loans</a></li>
+        </ul>
+        <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- USERS PAGE -->
+        <div id="page-users">
+            <div class="page-header"><h2>👥 All Users</h2><p>Registered customers</p></div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+                        <tbody id="usersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ALL LOANS PAGE -->
+        <div id="page-loans" class="hidden">
+            <div class="page-header"><h2>📄 All Loans</h2><p>All loan applications</p></div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Purpose</th><th>Status</th><th>Applied</th></tr></thead>
+                        <tbody id="allLoansBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PENDING LOANS PAGE -->
+        <div id="page-pending" class="hidden">
+            <div class="page-header"><h2>⏳ Pending Loans</h2><p>Loans awaiting review</p></div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Purpose</th><th>Applied</th><th>Actions</th></tr></thead>
+                        <tbody id="pendingLoansBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>
